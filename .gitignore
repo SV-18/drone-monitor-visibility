@@ -1,0 +1,21 @@
+# secrets
+.env
+.env.*
+*.key
+
+# dependencies and temporary files
+node_modules/
+*.tmp
+*.log
+
+# working files from runs
+results/missing-*.json
+**/missing-*.json
+
+# old clients not used by the released code
+providers.js
+
+# OS and editor
+.DS_Store
+Thumbs.db
+.vscode/

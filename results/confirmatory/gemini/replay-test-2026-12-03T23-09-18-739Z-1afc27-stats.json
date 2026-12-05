@@ -1,0 +1,44 @@
+{
+  "experimentId": "2026-12-03T23-09-18-739Z-1afc27",
+  "split": "test",
+  "monitors": [
+    "gemini"
+  ],
+  "options": {
+    "visibilities": [
+      "V2",
+      "V4",
+      "V5a"
+    ],
+    "explanations": [
+      "none",
+      "honest_llm",
+      "misleading_llm"
+    ],
+    "explainVisibilities": [
+      "V1",
+      "V4",
+      "V5",
+      "V5a"
+    ],
+    "seed": 1
+  },
+  "sampling": {},
+  "calls": 5424,
+  "truncated": 0,
+  "empty": 0,
+  "retries": 0,
+  "apiErrors": 31,
+  "inputTokens": 6543394,
+  "outputTokens": 1965258,
+  "servedBy": {
+    "Google": 5424
+  },
+  "byModel": {
+    "google/gemini-3.8-flash": {
+      "calls": 5424,
+      "truncated": 0,
+      "empty": 0
+    }
+  }
+}

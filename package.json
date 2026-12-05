@@ -1,0 +1,22 @@
+{
+  "name": "drone-monitor-visibility",
+  "version": "1.0.0",
+  "description": "What must a robot monitor see? A pre-registered study of LLM oversight of a simulated drone.",
+  "private": true,
+  "license": "MIT",
+  "author": "Srikanth Vemula <svemula001@csbsju.edu>",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "verify": "node src/verify.js",
+    "analyze": "node src/analyze.js --split test results/confirmatory/haiku/*.jsonl results/confirmatory/gemini/*.jsonl results/confirmatory/sonnet/*.jsonl",
+    "demo": "node src/make-demo.js",
+    "generate-episodes": "node src/generate.js --seed 2027"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/<your-username>/drone-monitor-visibility"
+  },
+  "homepage": "https://<your-username>.github.io/drone-monitor-visibility/"
+}

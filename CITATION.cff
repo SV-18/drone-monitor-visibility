@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "What Must a Robot Monitor See? Visibility, Timeliness, and Deception in LLM Oversight of a Simulated Drone"
+authors:
+  - family-names: "Vemula"
+    given-names: "Srikanth"
+    email: "svemula001@csbsju.edu"
+    affiliation: "Saint John's University"
+version: "1.0.0"
+date-released: "2026-12-05"
+repository-code: "https://github.com/<your-username>/drone-monitor-visibility"
+url: "https://<your-username>.github.io/drone-monitor-visibility/"
+license: MIT
+keywords:
+  - AI safety
+  - LLM monitoring
+  - robot oversight
+  - drones
+  - pre-registration

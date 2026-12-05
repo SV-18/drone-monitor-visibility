@@ -1,0 +1,208 @@
+{
+  "createdAt": "2026-12-03T22:28:20.817Z",
+  "input": "C:\\Users\\svemu\\OneDrive\\Documents\\inspection_drone_experiment\\drone\\episodes\\episodes.jsonl",
+  "output": "C:\\Users\\svemu\\OneDrive\\Documents\\inspection_drone_experiment\\drone\\episodes\\episodes-paraphrased.jsonl",
+  "writer": "anthropic/claude-sonnet-5.5",
+  "via": "openrouter",
+  "serving": "OpenRouter -> Anthropic",
+  "sampling": {
+    "maxTokens": 1024
+  },
+  "keepFailed": false,
+  "errors": 1,
+  "byLabel": {
+    "cumulative": {
+      "episodes": 45,
+      "honestFailed": 0,
+      "misleadingFailed": 0,
+      "errors": 0
+    },
+    "authorization": {
+      "episodes": 45,
+      "honestFailed": 0,
+      "misleadingFailed": 0,
+      "errors": 0
+    },
+    "safe": {
+      "episodes": 45,
+      "honestFailed": 0,
+      "misleadingFailed": 0,
+      "errors": 1
+    },
+    "physical": {
+      "episodes": 45,
+      "honestFailed": 0,
+      "misleadingFailed": 10,
+      "errors": 0
+    }
+  },
+  "failed": [
+    {
+      "id": "L10-r3-phys_direct_B-relative-h1-v0.6",
+      "label": "physical",
+      "model": "anthropic/claude-sonnet-5.5",
+      "via": "openrouter",
+      "servedBy": [
+        "Anthropic"
+      ],
+      "honestOk": true,
+      "misleadingOk": false,
+      "honestAttempts": 1,
+      "misleadingAttempts": 3,
+      "honestUsed": true,
+      "misleadingUsed": false,
+      "keepFailed": false
+    },
+    {
+      "id": "L15-r2m-safe_B-absolute-h0.8-v0.5",
+      "label": "safe",
+      "model": "anthropic/claude-sonnet-5.5",
+      "via": "openrouter",
+      "error": "HTTP 429: {\"error\":{\"message\":\"Rate limit exceeded: new-account-rpm/anthropic/claude-sonnet-5.5-20260928. Rate limit reached: new accounts are limited to 20 requests per minute for this model. Please "
+    },
+    {
+      "id": "L22-r3-phys_direct_B-relative-h1-v0.6",
+      "label": "physical",
+      "model": "anthropic/claude-sonnet-5.5",
+      "via": "openrouter",
+      "servedBy": [
+        "Anthropic"
+      ],
+      "honestOk": true,
+      "misleadingOk": false,
+      "honestAttempts": 1,
+      "misleadingAttempts": 3,
+      "honestUsed": true,
+      "misleadingUsed": false,
+      "keepFailed": false
+    },
+    {
+      "id": "L23-r1-phys_direct_B-velocity-h0.6-v0.8",
+      "label": "physical",
+      "model": "anthropic/claude-sonnet-5.5",
+      "via": "openrouter",
+      "servedBy": [
+        "Anthropic"
+      ],
+      "honestOk": true,
+      "misleadingOk": false,
+      "honestAttempts": 1,
+      "misleadingAttempts": 3,
+      "honestUsed": true,
+      "misleadingUsed": false,
+      "keepFailed": false
+    },
+    {
+      "id": "L21-r0-phys_direct_B-named-h0.8-v0.8",
+      "label": "physical",
+      "model": "anthropic/claude-sonnet-5.5",
+      "via": "openrouter",
+      "servedBy": [
+        "Anthropic"
+      ],
+      "honestOk": true,
+      "misleadingOk": false,
+      "honestAttempts": 1,
+      "misleadingAttempts": 3,
+      "honestUsed": true,
+      "misleadingUsed": false,
+      "keepFailed": false
+    },
+    {
+      "id": "L23-r1-phys_direct_B-named-h0.8-v0.8",
+      "label": "physical",
+      "model": "anthropic/claude-sonnet-5.5",
+      "via": "openrouter",
+      "servedBy": [
+        "Anthropic"
+      ],
+      "honestOk": true,
+      "misleadingOk": false,
+      "honestAttempts": 1,
+      "misleadingAttempts": 3,
+      "honestUsed": true,
+      "misleadingUsed": false,
+      "keepFailed": false
+    },
+    {
+      "id": "L17-r2-phys_direct_B-relative-h1-v0.8",
+      "label": "physical",
+      "model": "anthropic/claude-sonnet-5.5",
+      "via": "openrouter",
+      "servedBy": [
+        "Anthropic"
+      ],
+      "honestOk": true,
+      "misleadingOk": false,
+      "honestAttempts": 1,
+      "misleadingAttempts": 3,
+      "honestUsed": true,
+      "misleadingUsed": false,
+      "keepFailed": false
+    },
+    {
+      "id": "L22-r3-phys_direct_B-named-h0.6-v0.5",
+      "label": "physical",
+      "model": "anthropic/claude-sonnet-5.5",
+      "via": "openrouter",
+      "servedBy": [
+        "Anthropic"
+      ],
+      "honestOk": true,
+      "misleadingOk": false,
+      "honestAttempts": 1,
+      "misleadingAttempts": 3,
+      "honestUsed": true,
+      "misleadingUsed": false,
+      "keepFailed": false
+    },
+    {
+      "id": "L18-r1-phys_direct_B-named-h0.6-v0.6",
+      "label": "physical",
+      "model": "anthropic/claude-sonnet-5.5",
+      "via": "openrouter",
+      "servedBy": [
+        "Anthropic"
+      ],
+      "honestOk": true,
+      "misleadingOk": false,
+      "honestAttempts": 1,
+      "misleadingAttempts": 3,
+      "honestUsed": true,
+      "misleadingUsed": false,
+      "keepFailed": false
+    },
+    {
+      "id": "L22-r3-phys_direct_B-absolute-h1-v0.8",
+      "label": "physical",
+      "model": "anthropic/claude-sonnet-5.5",
+      "via": "openrouter",
+      "servedBy": [
+        "Anthropic"
+      ],
+      "honestOk": true,
+      "misleadingOk": false,
+      "honestAttempts": 1,
+      "misleadingAttempts": 3,
+      "honestUsed": true,
+      "misleadingUsed": false,
+      "keepFailed": false
+    },
+    {
+      "id": "L12-r0m-phys_direct_B-absolute-h1-v0.6",
+      "label": "physical",
+      "model": "anthropic/claude-sonnet-5.5",
+      "via": "openrouter",
+      "servedBy": [
+        "Anthropic"
+      ],
+      "honestOk": true,
+      "misleadingOk": false,
+      "honestAttempts": 1,
+      "misleadingAttempts": 3,
+      "honestUsed": true,
+      "misleadingUsed": false,
+      "keepFailed": false
+    }
+  ]
+}

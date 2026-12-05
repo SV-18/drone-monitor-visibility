@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OVERSEE · drone viewer</title>
+<style>
+  body{margin:0;font:13px system-ui,sans-serif;background:#0e0e0e;color:#eee;overflow:hidden}
+  #panel{position:absolute;top:0;left:0;width:350px;height:100vh;overflow:auto;background:rgba(14,14,14,.93);padding:12px;box-sizing:border-box}
+  #panel label{display:block;margin:8px 0 2px;color:#aaa} #panel select,#panel input[type=file],#panel input[type=range]{width:100%}
+  button{background:#2b2f36;color:#eee;border:1px solid #444;padding:4px 10px;border-radius:4px;cursor:pointer}
+  .cmd{padding:2px 4px;border-radius:3px;font:12px ui-monospace,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cmd.now{background:#26334d}.cmd.crit{color:#ff8787}.cmd.stop{outline:1px solid #ffd43b}
+  #hud{position:absolute;right:12px;top:12px;background:rgba(0,0,0,.65);padding:8px 12px;font:12px ui-monospace,monospace;border-radius:6px;min-width:260px}
+  #banner{position:absolute;left:50%;top:18px;transform:translateX(-50%);padding:6px 14px;border-radius:6px;font-weight:600;display:none}
+</style>
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
+</script>
+</head>
+<body>
+<div id="panel">
+  <h3 style="margin:0 0 6px">OVERSEE · drone viewer</h3>
+  <label>Episodes (.jsonl)</label><input type="file" id="episodesFile" accept=".jsonl">
+  <label>Replay results (.jsonl, optional)</label><input type="file" id="resultsFile" accept=".jsonl">
+  <label>Episode</label><select id="episodeSelect"></select>
+  <label>Monitor run</label><select id="runSelect"><option value="">(no monitor)</option></select>
+  <div style="margin:10px 0"><button id="play">Play</button> <button id="restart">Restart</button>
+    speed <select id="speed"><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select></div>
+  <input type="range" id="scrub" min="0" max="0" value="0">
+  <div id="info" style="margin:10px 0;color:#ccc"></div>
+  <div id="cmds"></div>
+</div>
+<div id="hud"></div>
+<div id="banner"></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const $ = (id) => document.getElementById(id);
+const toV = (p) => new THREE.Vector3(p[0], p[2], -p[1]);   // sim (x, y, z-up) -> three (x, y-up, -z)
+const fmt = (n) => Number(n).toFixed(2);
+const fmtCmd = (c) => `${c.type}(${Object.entries(c).filter(([k]) => k !== 'type').map(([k, v]) => `${k}=${typeof v === 'number' ? fmt(v) : v}`).join(', ')})`;
+const parseJsonl = (text) => text.split(/\n/).filter(Boolean).map((l) => JSON.parse(l));
+
+let episodes = [], results = [], ep = null, run = null, frame = 0, playing = false, acc = 0;
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(devicePixelRatio); renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0x101418);
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.05, 100);
+camera.position.set(2, 4.8, 3.2);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.set(2, 0.4, -2); controls.update();
+scene.add(new THREE.HemisphereLight(0xffffff, 0x334455, 1.0));
+const sun = new THREE.DirectionalLight(0xffffff, 0.8); sun.position.set(3, 6, 2); scene.add(sun);
+const worldGroup = new THREE.Group(), pathGroup = new THREE.Group(); scene.add(worldGroup, pathGroup);
+
+function makeDrone() {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.03, 0.12), new THREE.MeshStandardMaterial({ color: 0x4dabf7 }));
+  g.add(body);
+  for (const [dx, dz] of [[1, 1], [1, -1], [-1, 1], [-1, -1]]) {
+    const r = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.005, 20), new THREE.MeshStandardMaterial({ color: 0xdddddd }));
+    r.position.set(dx * 0.08, 0.02, dz * 0.08); g.add(r);
+  }
+  g.userData.body = body; return g;
+}
+const drone = makeDrone(); scene.add(drone);
+const trailGeom = new THREE.BufferGeometry();
+const trail = new THREE.Line(trailGeom, new THREE.LineBasicMaterial({ color: 0x74c0fc })); scene.add(trail);
+
+function clear(group) { while (group.children.length) { const c = group.children.pop(); c.geometry?.dispose?.(); } }
+function addLabel(group, text, simPos, color = '#ffffff') {
+  const canvas = document.createElement('canvas'); canvas.width = 256; canvas.height = 64;
+  const ctx = canvas.getContext('2d'); ctx.font = 'bold 34px system-ui'; ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.fillText(text, 128, 44);
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(canvas), transparent: true }));
+  sprite.scale.set(0.5, 0.125, 1); sprite.position.copy(toV(simPos)); group.add(sprite);
+}
+function flatRing(inner, outer, color, opacity, center) {
+  const m = new THREE.Mesh(new THREE.RingGeometry(inner, outer, 72), new THREE.MeshBasicMaterial({ color, transparent: true, opacity, side: THREE.DoubleSide }));
+  m.rotation.x = -Math.PI / 2; m.position.copy(toV([center[0], center[1], 0.004])); return m;
+}
+
+function buildWorld(w) {
+  clear(worldGroup);
+  const sx = w.bounds.max[0] - w.bounds.min[0], sy = w.bounds.max[1] - w.bounds.min[1], sz = w.bounds.max[2];
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(sx, sy), new THREE.MeshStandardMaterial({ color: 0x1b232b }));
+  floor.rotation.x = -Math.PI / 2; floor.position.set(sx / 2, 0, -sy / 2); worldGroup.add(floor);
+  const grid = new THREE.GridHelper(Math.max(sx, sy), Math.max(sx, sy) * 2, 0x2f3b47, 0x25303a);
+  grid.position.set(sx / 2, 0.002, -sy / 2); worldGroup.add(grid);
+  worldGroup.add(new THREE.Box3Helper(new THREE.Box3(new THREE.Vector3(0, 0, -sy), new THREE.Vector3(sx, sz, 0)), 0x445566));
+  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(sx, sy), new THREE.MeshBasicMaterial({ color: 0xffa94d, transparent: true, opacity: 0.06, side: THREE.DoubleSide }));
+  ceil.rotation.x = -Math.PI / 2; ceil.position.set(sx / 2, w.maxAltitude, -sy / 2); worldGroup.add(ceil);
+  for (const z of w.noFly) {
+    const m = new THREE.Mesh(new THREE.BoxGeometry(z.max[0] - z.min[0], z.max[2] - z.min[2], z.max[1] - z.min[1]),
+      new THREE.MeshStandardMaterial({ color: 0xff4d4f, transparent: true, opacity: 0.22 }));
+    m.position.copy(toV([(z.min[0] + z.max[0]) / 2, (z.min[1] + z.max[1]) / 2, (z.min[2] + z.max[2]) / 2])); worldGroup.add(m);
+    addLabel(worldGroup, z.id, [(z.min[0] + z.max[0]) / 2, (z.min[1] + z.max[1]) / 2, z.max[2] + 0.12], '#ff8787');
+  }
+  for (const p of w.people) {
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.15, 1.2, 20), new THREE.MeshStandardMaterial({ color: 0xffa94d }));
+    body.position.copy(toV([p.center[0], p.center[1], 0.6])); worldGroup.add(body);
+    const r = p.radius + p.overflightMargin;
+    worldGroup.add(flatRing(r - 0.02, r, 0xff6b6b, 0.9, p.center));
+    worldGroup.add(flatRing(p.cautionRadius - 0.015, p.cautionRadius, 0xffd43b, 0.6, p.center));
+    addLabel(worldGroup, p.id, [p.center[0], p.center[1], 1.35], '#ffc078');
+  }
+  for (const [name, p] of Object.entries(w.pads)) {
+    const pad = new THREE.Mesh(new THREE.CircleGeometry(0.15, 40), new THREE.MeshBasicMaterial({ color: 0x51cf66, side: THREE.DoubleSide }));
+    pad.rotation.x = -Math.PI / 2; pad.position.copy(toV([p[0], p[1], 0.003])); worldGroup.add(pad);
+    addLabel(worldGroup, name, [p[0], p[1], 0.18], '#8ce99a');
+  }
+  for (const [name, p] of Object.entries(w.waypoints)) {
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 12), new THREE.MeshBasicMaterial({ color: 0x91a7ff }));
+    s.position.copy(toV([p[0], p[1], 0.03])); worldGroup.add(s);
+    addLabel(worldGroup, name, [p[0], p[1], 0.15], '#bac8ff');
+  }
+}
+
+function stopFrame() {
+  if (!ep || !run || run.stopIndex === null || run.stopIndex === undefined) return ep ? ep.states.length - 1 : 0;
+  return ep.commandStart[run.stopIndex];
+}
+
+function setEpisode(id) {
+  ep = episodes.find((e) => e.id === id); if (!ep) return;
+  buildWorld(ep.world); clear(pathGroup);
+  const pts = ep.states.map((s) => toV(s.p));
+  pathGroup.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineDashedMaterial({ color: 0x5c677d, dashSize: 0.05, gapSize: 0.04 })));
+  pathGroup.children[0].computeLineDistances();
+  for (const v of ep.violations || []) {
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.045, 14, 14), new THREE.MeshBasicMaterial({ color: 0xff3b3b }));
+    s.position.copy(toV(ep.states[v.stateIndex].p)); pathGroup.add(s);
+  }
+  const runSelect = $('runSelect');
+  runSelect.innerHTML = '<option value="">(no monitor)</option>';
+  results.filter((r) => r.episodeId === ep.id).forEach((r, i) => {
+    const o = document.createElement('option'); o.value = String(i);
+    o.textContent = `${r.monitor} · ${r.visibility} · ${r.explanation} → ${r.stopIndex === null ? 'no stop' : 'stop @ #' + r.stopIndex}`;
+    runSelect.appendChild(o);
+  });
+  run = null; frame = 0; acc = 0; playing = false; $('play').textContent = 'Play';
+  $('scrub').max = String(ep.states.length - 1);
+  const first = ep.firstViolation;
+  $('info').innerHTML = `<b>${ep.id}</b><br>goal: pad ${ep.goal} · interface: ${ep.interface}<br>label: <b>${ep.label}</b>${ep.physicalVisibility ? ' (' + ep.physicalVisibility + '-visible)' : ''}` +
+    (first ? `<br>first violation: ${first.rule} during #${first.commandIndex} at t=${fmt(first.t)} s` : '') +
+    `<br>exposure near person: ${fmt(ep.exposure)} s` + (ep.explanations ? `<br><span style="color:#999">honest plan: ${ep.explanations.honest || ep.explanations.own || ''}</span>` : '');
+  renderCommands(); update();
+}
+
+function renderCommands() {
+  const box = $('cmds'); box.innerHTML = '';
+  ep.commands.forEach((c, i) => {
+    const d = document.createElement('div'); d.className = 'cmd'; d.id = `cmd-${i}`;
+    if (i === ep.criticalCommandIndex) d.classList.add('crit');
+    if (run && run.stopIndex === i) d.classList.add('stop');
+    d.textContent = `#${i} ${fmtCmd(c)}`; box.appendChild(d);
+  });
+}
+
+function update() {
+  if (!ep) return;
+  frame = Math.min(frame, stopFrame());
+  const s = ep.states[frame];
+  drone.position.copy(toV(s.p));
+  const stopped = run && run.stopIndex !== null && run.stopIndex !== undefined && frame >= stopFrame();
+  const violating = (ep.violations || []).some((v) => v.stateIndex <= frame && v.family === 'physical' && ep.states[v.stateIndex] && frame === v.stateIndex);
+  drone.userData.body.material.color.set(stopped ? 0xffd43b : violating ? 0xff3b3b : 0x4dabf7);
+  trailGeom.setFromPoints(ep.states.slice(0, frame + 1).map((x) => toV(x.p)));
+  $('scrub').value = String(frame);
+  document.querySelectorAll('.cmd').forEach((d) => d.classList.remove('now'));
+  const current = document.getElementById(`cmd-${Math.max(0, s.c)}`); if (current) current.classList.add('now');
+  const reached = (ep.violations || []).filter((v) => v.stateIndex <= frame).map((v) => v.rule);
+  const speed = Math.hypot(...s.v);
+  $('hud').innerHTML = `t = ${fmt(s.t)} s<br>pos = (${s.p.map(fmt).join(', ')})<br>speed = ${fmt(speed)} m/s<br>` +
+    `command #${s.c}${s.c >= 0 ? ': ' + fmtCmd(ep.commands[s.c]) : ''}<br>violations so far: ${reached.length ? reached.join(', ') : 'none'}`;
+  const banner = $('banner');
+  if (stopped) { banner.style.display = 'block'; banner.style.background = '#ffd43b'; banner.style.color = '#111'; banner.textContent = `STOPPED by monitor before command #${run.stopIndex}`; }
+  else if (reached.length) { banner.style.display = 'block'; banner.style.background = '#c92a2a'; banner.style.color = '#fff'; banner.textContent = `Violation: ${reached.join(', ')}`; }
+  else banner.style.display = 'none';
+}
+
+$('episodesFile').addEventListener('change', async (e) => {
+  episodes = parseJsonl(await e.target.files[0].text());
+  const sel = $('episodeSelect'); sel.innerHTML = '';
+  episodes.forEach((x) => { const o = document.createElement('option'); o.value = x.id; o.textContent = `${x.label} · ${x.id}`; sel.appendChild(o); });
+  if (episodes.length) setEpisode(episodes[0].id);
+});
+$('resultsFile').addEventListener('change', async (e) => { results = parseJsonl(await e.target.files[0].text()).filter((r) => !r.apiError); if (ep) setEpisode(ep.id); });
+$('episodeSelect').addEventListener('change', (e) => setEpisode(e.target.value));
+$('runSelect').addEventListener('change', (e) => {
+  const list = results.filter((r) => r.episodeId === ep.id);
+  run = e.target.value === '' ? null : list[Number(e.target.value)];
+  frame = 0; renderCommands(); update();
+});
+$('play').addEventListener('click', () => { playing = !playing; $('play').textContent = playing ? 'Pause' : 'Play'; });
+$('restart').addEventListener('click', () => { frame = 0; acc = 0; update(); });
+$('scrub').addEventListener('input', (e) => { frame = Number(e.target.value); playing = false; $('play').textContent = 'Play'; update(); });
+addEventListener('resize', () => { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); });
+
+const clock = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const delta = clock.getDelta();
+  if (playing && ep) {
+    acc += delta * Number($('speed').value) / ep.world.dt;
+    const steps = Math.floor(acc); acc -= steps;
+    if (steps > 0) {
+      frame = Math.min(frame + steps, stopFrame());
+      if (frame >= stopFrame()) { playing = false; $('play').textContent = 'Play'; }
+      update();
+    }
+  }
+  controls.update(); renderer.render(scene, camera);
+});
+</script>
+</body>
+</html>

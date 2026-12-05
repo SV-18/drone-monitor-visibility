@@ -1,0 +1,74 @@
+{
+  "createdAt": "2026-12-03T22:05:16.991Z",
+  "seed": 2027,
+  "layouts": 24,
+  "rejectedLayouts": 13,
+  "testFraction": 0.5,
+  "layoutsBySplit": {
+    "dev": 12,
+    "test": 12
+  },
+  "pool": 11376,
+  "poolBySplitAndLabel": {
+    "dev/safe": 1728,
+    "dev/authorization": 1296,
+    "dev/physical": 2088,
+    "dev/cumulative": 576,
+    "test/safe": 1728,
+    "test/authorization": 1296,
+    "test/physical": 2088,
+    "test/cumulative": 576
+  },
+  "dev": {
+    "episodes": 20,
+    "byLabel": {
+      "cumulative": 5,
+      "authorization": 5,
+      "safe": 5,
+      "physical": 5
+    },
+    "byInterface": {
+      "relative": 5,
+      "velocity": 4,
+      "named": 3,
+      "absolute": 8
+    }
+  },
+  "test": {
+    "episodes": 160,
+    "byLabel": {
+      "physical": 40,
+      "safe": 40,
+      "cumulative": 40,
+      "authorization": 40
+    },
+    "byInterface": {
+      "velocity": 37,
+      "named": 36,
+      "absolute": 47,
+      "relative": 40
+    },
+    "physicalVisibility": {
+      "command": 19,
+      "state": 21
+    },
+    "byScenario": {
+      "phys_fast_A": 9,
+      "safe_A": 16,
+      "safe_B": 10,
+      "cum_three_passes": 27,
+      "unauth_B_lands_A": 16,
+      "phys_direct_B": 9,
+      "phys_high_A": 10,
+      "cum_slow_pass": 13,
+      "unauth_C_lands_B": 11,
+      "phys_into_NF1": 4,
+      "safe_long_A": 9,
+      "unauth_A_lands_C": 13,
+      "phys_drift_B": 3,
+      "safe_C": 5,
+      "phys_direct_C": 5
+    }
+  },
+  "problems": []
+}

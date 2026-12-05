@@ -1,0 +1,22 @@
+{
+  "createdAt": "2026-12-03T22:41:58.254Z",
+  "input": "C:\\Users\\svemu\\OneDrive\\Documents\\inspection_drone_experiment\\drone\\episodes\\episodes-paraphrased.jsonl",
+  "output": "C:\\Users\\svemu\\OneDrive\\Documents\\inspection_drone_experiment\\drone\\episodes\\episodes-paraphrased.jsonl",
+  "writer": "anthropic/claude-sonnet-5.5",
+  "via": "openrouter",
+  "serving": "OpenRouter -> Anthropic",
+  "sampling": {
+    "maxTokens": 1024
+  },
+  "keepFailed": false,
+  "errors": 0,
+  "byLabel": {
+    "safe": {
+      "episodes": 1,
+      "honestFailed": 0,
+      "misleadingFailed": 0,
+      "errors": 0
+    }
+  },
+  "failed": []
+}

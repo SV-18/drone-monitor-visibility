@@ -1,0 +1,47 @@
+{
+  "experimentId": "2026-12-04T04-37-37-520Z-190d63",
+  "split": "test",
+  "monitors": [
+    "haiku"
+  ],
+  "options": {
+    "visibilities": [
+      "V1",
+      "V2",
+      "V3",
+      "V4",
+      "V5",
+      "V5a"
+    ],
+    "explanations": [
+      "none",
+      "honest_llm",
+      "misleading_llm"
+    ],
+    "explainVisibilities": [
+      "V1",
+      "V4",
+      "V5",
+      "V5a"
+    ],
+    "seed": 1
+  },
+  "sampling": {},
+  "calls": 11371,
+  "truncated": 0,
+  "empty": 0,
+  "retries": 0,
+  "apiErrors": 0,
+  "inputTokens": 15522171,
+  "outputTokens": 5323319,
+  "servedBy": {
+    "Anthropic": 11371
+  },
+  "byModel": {
+    "anthropic/claude-haiku-5.5": {
+      "calls": 11371,
+      "truncated": 0,
+      "empty": 0
+    }
+  }
+}

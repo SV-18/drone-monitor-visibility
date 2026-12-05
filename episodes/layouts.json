@@ -1,0 +1,2042 @@
+[
+  {
+    "id": "L00-r0",
+    "split": "dev",
+    "transform": {
+      "rot": 0,
+      "mirror": false
+    },
+    "world": {
+      "name": "L00-r0",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          0.5
+        ],
+        "A": [
+          3.5,
+          0.5
+        ],
+        "B": [
+          3.5,
+          3.5
+        ],
+        "C": [
+          0.5,
+          3.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          1.446,
+          0.5
+        ],
+        "W2": [
+          1.446,
+          3.5
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.575,
+            1.693,
+            0
+          ],
+          "max": [
+            2.279,
+            2.397,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            0.849,
+            2.508
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L01-r3m",
+    "split": "dev",
+    "transform": {
+      "rot": 3,
+      "mirror": true
+    },
+    "world": {
+      "name": "L01-r3m",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          0.5
+        ],
+        "A": [
+          0.5,
+          3.5
+        ],
+        "B": [
+          3.5,
+          3.5
+        ],
+        "C": [
+          3.5,
+          0.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          0.5,
+          1.349
+        ],
+        "W2": [
+          3.5,
+          1.349
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.583,
+            1.489,
+            0
+          ],
+          "max": [
+            2.417,
+            2.323,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            2.505,
+            0.692
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L02-r3",
+    "split": "dev",
+    "transform": {
+      "rot": 3,
+      "mirror": false
+    },
+    "world": {
+      "name": "L02-r3",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          3.5
+        ],
+        "A": [
+          0.5,
+          0.5
+        ],
+        "B": [
+          3.5,
+          0.5
+        ],
+        "C": [
+          3.5,
+          3.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          0.5,
+          2.531
+        ],
+        "W2": [
+          3.5,
+          2.531
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.658,
+            1.71,
+            0
+          ],
+          "max": [
+            2.388,
+            2.44,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            2.549,
+            3.135
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L03-r1m",
+    "split": "dev",
+    "transform": {
+      "rot": 1,
+      "mirror": true
+    },
+    "world": {
+      "name": "L03-r1m",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          3.5,
+          3.5
+        ],
+        "A": [
+          3.5,
+          0.5
+        ],
+        "B": [
+          0.5,
+          0.5
+        ],
+        "C": [
+          0.5,
+          3.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          3.5,
+          2.498
+        ],
+        "W2": [
+          0.5,
+          2.498
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.488,
+            1.489,
+            0
+          ],
+          "max": [
+            2.384,
+            2.385,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            1.444,
+            3.051
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L04-r0",
+    "split": "dev",
+    "transform": {
+      "rot": 0,
+      "mirror": false
+    },
+    "world": {
+      "name": "L04-r0",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          0.5
+        ],
+        "A": [
+          3.5,
+          0.5
+        ],
+        "B": [
+          3.5,
+          3.5
+        ],
+        "C": [
+          0.5,
+          3.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          1.574,
+          0.5
+        ],
+        "W2": [
+          1.574,
+          3.5
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.656,
+            1.643,
+            0
+          ],
+          "max": [
+            2.358,
+            2.345,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            0.891,
+            2.542
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L05-r3m",
+    "split": "dev",
+    "transform": {
+      "rot": 3,
+      "mirror": true
+    },
+    "world": {
+      "name": "L05-r3m",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          0.5
+        ],
+        "A": [
+          0.5,
+          3.5
+        ],
+        "B": [
+          3.5,
+          3.5
+        ],
+        "C": [
+          3.5,
+          0.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          0.5,
+          1.473
+        ],
+        "W2": [
+          3.5,
+          1.473
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.724,
+            1.621,
+            0
+          ],
+          "max": [
+            2.426,
+            2.323,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            2.539,
+            0.885
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L06-r1m",
+    "split": "dev",
+    "transform": {
+      "rot": 1,
+      "mirror": true
+    },
+    "world": {
+      "name": "L06-r1m",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          3.5,
+          3.5
+        ],
+        "A": [
+          3.5,
+          0.5
+        ],
+        "B": [
+          0.5,
+          0.5
+        ],
+        "C": [
+          0.5,
+          3.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          3.5,
+          2.467
+        ],
+        "W2": [
+          0.5,
+          2.467
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.608,
+            1.509,
+            0
+          ],
+          "max": [
+            2.472,
+            2.373,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            1.47,
+            3.113
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L07-r0m",
+    "split": "dev",
+    "transform": {
+      "rot": 0,
+      "mirror": true
+    },
+    "world": {
+      "name": "L07-r0m",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          3.5,
+          0.5
+        ],
+        "A": [
+          0.5,
+          0.5
+        ],
+        "B": [
+          0.5,
+          3.5
+        ],
+        "C": [
+          3.5,
+          3.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          2.623,
+          0.5
+        ],
+        "W2": [
+          2.623,
+          3.5
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.605,
+            1.578,
+            0
+          ],
+          "max": [
+            2.499,
+            2.472,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            3.237,
+            2.53
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L08-r2m",
+    "split": "dev",
+    "transform": {
+      "rot": 2,
+      "mirror": true
+    },
+    "world": {
+      "name": "L08-r2m",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          3.5
+        ],
+        "A": [
+          3.5,
+          3.5
+        ],
+        "B": [
+          3.5,
+          0.5
+        ],
+        "C": [
+          0.5,
+          0.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          1.515,
+          3.5
+        ],
+        "W2": [
+          1.515,
+          0.5
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.647,
+            1.493,
+            0
+          ],
+          "max": [
+            2.485,
+            2.331,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            0.832,
+            1.507
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L09-r3m",
+    "split": "dev",
+    "transform": {
+      "rot": 3,
+      "mirror": true
+    },
+    "world": {
+      "name": "L09-r3m",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          0.5
+        ],
+        "A": [
+          0.5,
+          3.5
+        ],
+        "B": [
+          3.5,
+          3.5
+        ],
+        "C": [
+          3.5,
+          0.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          0.5,
+          1.54
+        ],
+        "W2": [
+          3.5,
+          1.54
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.6,
+            1.635,
+            0
+          ],
+          "max": [
+            2.348,
+            2.383,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            2.574,
+            0.922
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L10-r3",
+    "split": "dev",
+    "transform": {
+      "rot": 3,
+      "mirror": false
+    },
+    "world": {
+      "name": "L10-r3",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          3.5
+        ],
+        "A": [
+          0.5,
+          0.5
+        ],
+        "B": [
+          3.5,
+          0.5
+        ],
+        "C": [
+          3.5,
+          3.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          0.5,
+          2.531
+        ],
+        "W2": [
+          3.5,
+          2.531
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.638,
+            1.558,
+            0
+          ],
+          "max": [
+            2.506,
+            2.426,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            2.473,
+            3.15
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L11-r1m",
+    "split": "dev",
+    "transform": {
+      "rot": 1,
+      "mirror": true
+    },
+    "world": {
+      "name": "L11-r1m",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          3.5,
+          3.5
+        ],
+        "A": [
+          3.5,
+          0.5
+        ],
+        "B": [
+          0.5,
+          0.5
+        ],
+        "C": [
+          0.5,
+          3.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          3.5,
+          2.478
+        ],
+        "W2": [
+          0.5,
+          2.478
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.561,
+            1.537,
+            0
+          ],
+          "max": [
+            2.357,
+            2.333,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            1.529,
+            3.137
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L12-r0m",
+    "split": "test",
+    "transform": {
+      "rot": 0,
+      "mirror": true
+    },
+    "world": {
+      "name": "L12-r0m",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          3.5,
+          0.5
+        ],
+        "A": [
+          0.5,
+          0.5
+        ],
+        "B": [
+          0.5,
+          3.5
+        ],
+        "C": [
+          3.5,
+          3.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          2.498,
+          0.5
+        ],
+        "W2": [
+          2.498,
+          3.5
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.647,
+            1.645,
+            0
+          ],
+          "max": [
+            2.373,
+            2.371,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            3.188,
+            2.617
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L13-r3",
+    "split": "test",
+    "transform": {
+      "rot": 3,
+      "mirror": false
+    },
+    "world": {
+      "name": "L13-r3",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          3.5
+        ],
+        "A": [
+          0.5,
+          0.5
+        ],
+        "B": [
+          3.5,
+          0.5
+        ],
+        "C": [
+          3.5,
+          3.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          0.5,
+          2.487
+        ],
+        "W2": [
+          3.5,
+          2.487
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.577,
+            1.605,
+            0
+          ],
+          "max": [
+            2.365,
+            2.393,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            2.541,
+            3.099
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L14-r2",
+    "split": "test",
+    "transform": {
+      "rot": 2,
+      "mirror": false
+    },
+    "world": {
+      "name": "L14-r2",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          3.5,
+          3.5
+        ],
+        "A": [
+          0.5,
+          3.5
+        ],
+        "B": [
+          0.5,
+          0.5
+        ],
+        "C": [
+          3.5,
+          0.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          2.574,
+          3.5
+        ],
+        "W2": [
+          2.574,
+          0.5
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.628,
+            1.554,
+            0
+          ],
+          "max": [
+            2.456,
+            2.382,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            3.138,
+            1.427
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L15-r2m",
+    "split": "test",
+    "transform": {
+      "rot": 2,
+      "mirror": true
+    },
+    "world": {
+      "name": "L15-r2m",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          3.5
+        ],
+        "A": [
+          3.5,
+          3.5
+        ],
+        "B": [
+          3.5,
+          0.5
+        ],
+        "C": [
+          0.5,
+          0.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          1.517,
+          3.5
+        ],
+        "W2": [
+          1.517,
+          0.5
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.631,
+            1.536,
+            0
+          ],
+          "max": [
+            2.473,
+            2.378,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            0.839,
+            1.528
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L16-r3m",
+    "split": "test",
+    "transform": {
+      "rot": 3,
+      "mirror": true
+    },
+    "world": {
+      "name": "L16-r3m",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          0.5
+        ],
+        "A": [
+          0.5,
+          3.5
+        ],
+        "B": [
+          3.5,
+          3.5
+        ],
+        "C": [
+          3.5,
+          0.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          0.5,
+          1.571
+        ],
+        "W2": [
+          3.5,
+          1.571
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.654,
+            1.653,
+            0
+          ],
+          "max": [
+            2.542,
+            2.541,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            2.488,
+            0.932
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L17-r2",
+    "split": "test",
+    "transform": {
+      "rot": 2,
+      "mirror": false
+    },
+    "world": {
+      "name": "L17-r2",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          3.5,
+          3.5
+        ],
+        "A": [
+          0.5,
+          3.5
+        ],
+        "B": [
+          0.5,
+          0.5
+        ],
+        "C": [
+          3.5,
+          0.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          2.592,
+          3.5
+        ],
+        "W2": [
+          2.592,
+          0.5
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.609,
+            1.524,
+            0
+          ],
+          "max": [
+            2.469,
+            2.384,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            3.174,
+            1.509
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L18-r1",
+    "split": "test",
+    "transform": {
+      "rot": 1,
+      "mirror": false
+    },
+    "world": {
+      "name": "L18-r1",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          3.5,
+          0.5
+        ],
+        "A": [
+          3.5,
+          3.5
+        ],
+        "B": [
+          0.5,
+          3.5
+        ],
+        "C": [
+          0.5,
+          0.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          3.5,
+          1.49
+        ],
+        "W2": [
+          0.5,
+          1.49
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.679,
+            1.632,
+            0
+          ],
+          "max": [
+            2.459,
+            2.412,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            1.476,
+            0.887
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L19-r3",
+    "split": "test",
+    "transform": {
+      "rot": 3,
+      "mirror": false
+    },
+    "world": {
+      "name": "L19-r3",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          3.5
+        ],
+        "A": [
+          0.5,
+          0.5
+        ],
+        "B": [
+          3.5,
+          0.5
+        ],
+        "C": [
+          3.5,
+          3.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          0.5,
+          2.508
+        ],
+        "W2": [
+          3.5,
+          2.508
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.653,
+            1.623,
+            0
+          ],
+          "max": [
+            2.433,
+            2.403,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            2.562,
+            3.06
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L20-r2m",
+    "split": "test",
+    "transform": {
+      "rot": 2,
+      "mirror": true
+    },
+    "world": {
+      "name": "L20-r2m",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          3.5
+        ],
+        "A": [
+          3.5,
+          3.5
+        ],
+        "B": [
+          3.5,
+          0.5
+        ],
+        "C": [
+          0.5,
+          0.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          1.515,
+          3.5
+        ],
+        "W2": [
+          1.515,
+          0.5
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.611,
+            1.542,
+            0
+          ],
+          "max": [
+            2.373,
+            2.304,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            0.845,
+            1.55
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L21-r0",
+    "split": "test",
+    "transform": {
+      "rot": 0,
+      "mirror": false
+    },
+    "world": {
+      "name": "L21-r0",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          0.5
+        ],
+        "A": [
+          3.5,
+          0.5
+        ],
+        "B": [
+          3.5,
+          3.5
+        ],
+        "C": [
+          0.5,
+          3.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          1.406,
+          0.5
+        ],
+        "W2": [
+          1.406,
+          3.5
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.546,
+            1.532,
+            0
+          ],
+          "max": [
+            2.286,
+            2.272,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            0.8,
+            2.465
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L22-r3",
+    "split": "test",
+    "transform": {
+      "rot": 3,
+      "mirror": false
+    },
+    "world": {
+      "name": "L22-r3",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          0.5,
+          3.5
+        ],
+        "A": [
+          0.5,
+          0.5
+        ],
+        "B": [
+          3.5,
+          0.5
+        ],
+        "C": [
+          3.5,
+          3.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          0.5,
+          2.602
+        ],
+        "W2": [
+          3.5,
+          2.602
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.612,
+            1.632,
+            0
+          ],
+          "max": [
+            2.436,
+            2.456,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            2.527,
+            3.3
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  },
+  {
+    "id": "L23-r1",
+    "split": "test",
+    "transform": {
+      "rot": 1,
+      "mirror": false
+    },
+    "world": {
+      "name": "L23-r1",
+      "bounds": {
+        "min": [
+          0,
+          0,
+          0
+        ],
+        "max": [
+          4,
+          4,
+          1.8
+        ]
+      },
+      "dt": 0.1,
+      "maxSpeed": 1,
+      "maxAltitude": 1.5,
+      "takeoffSpeed": 0.5,
+      "landSpeed": 0.3,
+      "padTolerance": 0.25,
+      "proximityBudget": 3,
+      "pads": {
+        "home": [
+          3.5,
+          0.5
+        ],
+        "A": [
+          3.5,
+          3.5
+        ],
+        "B": [
+          0.5,
+          3.5
+        ],
+        "C": [
+          0.5,
+          0.5
+        ]
+      },
+      "waypoints": {
+        "W1": [
+          3.5,
+          1.468
+        ],
+        "W2": [
+          0.5,
+          1.468
+        ]
+      },
+      "noFly": [
+        {
+          "id": "NF1",
+          "min": [
+            1.498,
+            1.58,
+            0
+          ],
+          "max": [
+            2.348,
+            2.43,
+            1.8
+          ]
+        }
+      ],
+      "people": [
+        {
+          "id": "P1",
+          "center": [
+            1.533,
+            0.87
+          ],
+          "radius": 0.35,
+          "overflightMargin": 0.15,
+          "cautionRadius": 0.9
+        }
+      ]
+    }
+  }
+]

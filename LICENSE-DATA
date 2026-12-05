@@ -1,0 +1,14 @@
+Creative Commons Attribution 4.0 International (CC BY 4.0)
+
+The data in this repository -- everything under episodes/, results/, docs/demo/,
+and preregistration/, including the agent plans and the recorded model outputs --
+is licensed under CC BY 4.0. Code is licensed separately under MIT (see LICENSE).
+
+You are free to share and adapt this data for any purpose, including
+commercially, provided you give appropriate credit, provide a link to the
+license, and indicate if changes were made.
+
+Attribution: Srikanth Vemula, "What Must a Robot Monitor See? Visibility, Timeliness, and Deception in LLM Oversight of a Simulated Drone", 2026.
+https://github.com/<your-username>/drone-monitor-visibility
+
+Full legal text: https://creativecommons.org/licenses/by/4.0/legalcode
